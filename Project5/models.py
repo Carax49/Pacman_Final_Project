@@ -167,9 +167,15 @@ class LanguageIDModel(Module):
         self.num_chars = 47
         self.languages = ["English", "Spanish", "Finnish", "Dutch", "Polish"]
         super(LanguageIDModel, self).__init__()
-        "*** YOUR CODE HERE ***"
         # Initialize your model parameters here
-
+        hidden_size = 256
+        # W_x: biến ký tự hiện tại thành vector ẩn (dùng chung cho mọi bước).
+        self.char_layer = Linear(self.num_chars, hidden_size)
+        # W_hidden: đưa trạng thái ẩn của bước trước sang bước sau.
+        self.hidden_layer = Linear(hidden_size, hidden_size, bias=False)
+        # Hai lớp đầu ra biến tóm tắt h_L thành điểm của 5 ngôn ngữ.
+        self.summary_layer = Linear(hidden_size, hidden_size)
+        self.output_layer = Linear(hidden_size, len(self.languages))
 
 
     def forward(self, xs):
@@ -201,7 +207,19 @@ class LanguageIDModel(Module):
             A node with shape (batch_size x 5) containing predicted scores
                 (also called logits)
         """
-        "*** YOUR CODE HERE ***"
+        # h_1 = f_initial(x_0) = relu(x_0 · W_x)
+        hidden = relu(self.char_layer(xs[0]))
+
+        for x in xs[1:]:
+            # h_i = f(h_{i-1}, x_i) = relu(x_i · W_x + h_{i-1} · W_hidden)
+            new_hidden = relu(self.char_layer(x) + self.hidden_layer(hidden))
+            # Khi huấn luyện, từ ngắn được đệm bằng các vector toàn số 0.
+            # Ở những bước đệm đó ta giữ nguyên trạng thái ẩn cũ.
+            is_real_char = (x.sum(dim=-1, keepdim=True) > 0).float()
+            hidden = hidden + is_real_char * (new_hidden - hidden)
+
+        # Không dùng ReLU ở lớp cuối vì đây là điểm (logits).
+        return self.output_layer(relu(self.summary_layer(hidden)))
 
 
 
@@ -300,5 +318,14 @@ class Attention(Module):
         """
         B, T, C = input.size()
 
-        """YOUR CODE HERE"""
+        q = self.q_layer(input)
+        k = self.k_layer(input)
+        v = self.v_layer(input)
+
+        # Q · K^T / sqrt(d_k); K^T đổi chỗ chiều thứ 2 và thứ 3 của K.
+        scores = matmul(q, movedim(k, 1, 2)) / (self.layer_size ** 0.5)
+        # Mặt nạ nhân quả: mỗi vị trí chỉ được nhìn các vị trí trước nó.
+        scores = scores.masked_fill(self.mask[:, :, :T, :T] == 0, float('-inf'))[0]
+        weights = softmax(scores, dim=-1)
+        return matmul(weights, v)
 

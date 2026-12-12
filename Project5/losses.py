@@ -46,7 +46,8 @@ def languageid_loss(y_pred, y):
         y: a node with shape (batch_size x 5)
     Returns: a loss node
     """
-    "*** YOUR CODE HERE ***"
+    # Cross-entropy so sánh điểm dự đoán với nhãn one-hot của ngôn ngữ.
+    return cross_entropy(y_pred, y)
 
 
 def digitconvolution_Loss(y_pred, y):

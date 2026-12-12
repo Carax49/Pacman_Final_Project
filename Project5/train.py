@@ -127,7 +127,29 @@ def train_languageid(model, dataset):
     For more information, look at the pytorch documentation of torch.movedim()
     """
     model.train()
-    "*** YOUR CODE HERE ***"
+    batch_size = 32
+    learning_rate = 0.002
+    max_epochs = 20
+    target_accuracy = 0.86
+    dataloader = DataLoader(dataset, batch_size=batch_size, shuffle=True)
+    optimizer = optim.Adam(model.parameters(), lr=learning_rate)
+
+    for epoch in range(max_epochs):
+        for batch in dataloader:
+            # (batch x độ dài từ x số ký tự) -> (độ dài từ x batch x số ký tự)
+            inputs = movedim(batch["x"], 0, 1)
+            targets = batch["label"]
+
+            optimizer.zero_grad()
+            loss = languageid_loss(model(inputs), targets)
+            loss.backward()
+            optimizer.step()
+
+        # Dừng sớm khi độ chính xác đã vượt ngưỡng an toàn (đề yêu cầu 81%).
+        with no_grad():
+            accuracy = dataset.get_validation_accuracy()
+        if accuracy >= target_accuracy:
+            return
 
 
 
