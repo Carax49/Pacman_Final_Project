@@ -129,7 +129,9 @@ class DigitClassificationModel(Module):
         super().__init__()
         input_size = 28 * 28
         output_size = 10
-        "*** YOUR CODE HERE ***"
+        self.hidden1 = Linear(input_size, 400)
+        self.hidden2 = Linear(400, 200)
+        self.output = Linear(200, output_size)
 
 
     def forward(self, x):
@@ -146,7 +148,9 @@ class DigitClassificationModel(Module):
             A node with shape (batch_size x 10) containing predicted scores
                 (also called logits)
         """
-        """ YOUR CODE HERE """
+        x = relu(self.hidden1(x))
+        x = relu(self.hidden2(x))
+        return self.output(x)
 
 
 
@@ -239,26 +243,14 @@ def Convolve(input: tensor, weight: tensor):
     The method 'zeros((y_dim,x_dim))' may also be useful. It initializes a pytorch tensor with dimensions (y_dim, x_dim), with every value
     set to zero.
     """
-    input_tensor_dimensions = input.shape
-    weight_dimensions = weight.shape
-    Output_Tensor = tensor(())
-    "*** YOUR CODE HERE ***"
-
-    "*** End Code ***"
-    return Output_Tensor
+    kernel_height, kernel_width = weight.shape
+    # Each output position gets one overlapping window from the input.
+    windows = input.unfold(0, kernel_height, 1).unfold(1, kernel_width, 1)
+    return tensordot(windows, weight, dims=([2, 3], [0, 1]))
 
 
 class DigitConvolutionalModel(Module):
-    """
-    A model for handwritten digit classification using the MNIST dataset.
-
-    This class is a convolutational model which has already been trained on MNIST.
-    if Convolve() has been correctly implemented, this model should be able to achieve a high accuracy
-    on the mnist dataset given the pretrained weights.
-
-    Note that this class looks different from a standard pytorch model since we don't need to train it
-    as it will be run on preset weights.
-    """
+    """Classifies MNIST digits using a trainable 3 × 3 convolution kernel."""
 
     def __init__(self):
         # Initialize your model parameters here
@@ -266,7 +258,9 @@ class DigitConvolutionalModel(Module):
         output_size = 10
 
         self.convolution_weights = Parameter(ones((3, 3)))
-        """ YOUR CODE HERE """
+        feature_size = (28 - 3 + 1) ** 2
+        self.hidden = Linear(feature_size, 128)
+        self.output = Linear(128, output_size)
 
 
     def forward(self, x):
@@ -275,11 +269,9 @@ class DigitConvolutionalModel(Module):
         a regular 1-dimensional datapoint now, similar to the previous questions.
         """
         x = x.reshape(len(x), 28, 28)
-        x = stack(
-            list(map(lambda sample: Convolve(sample, self.convolution_weights), x))
-        )
+        x = stack([Convolve(sample, self.convolution_weights) for sample in x])
         x = x.flatten(start_dim=1)
-        """ YOUR CODE HERE """
+        return self.output(relu(self.hidden(x)))
 
 
 class Attention(Module):

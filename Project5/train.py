@@ -108,8 +108,22 @@ def train_digitclassifier(model, dataset):
     """
     Trains the model.
     """
-    model.train()
-    """ YOUR CODE HERE """
+    dataloader = DataLoader(dataset, batch_size=120, shuffle=True)
+    optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+    for epoch in range(12):
+        model.train()
+        for batch in dataloader:
+            optimizer.zero_grad()
+            logits = model(batch["x"])
+            loss = digitclassifier_loss(logits, batch["label"])
+            loss.backward()
+            optimizer.step()
+
+        model.eval()
+        with no_grad():
+            if dataset.get_validation_accuracy() >= 0.98:
+                break
 
 
 def train_languageid(model, dataset):
@@ -157,4 +171,16 @@ def Train_DigitConvolution(model, dataset):
     """
     Trains the model.
     """
-    """ YOUR CODE HERE """
+    model.train()
+    dataloader = DataLoader(dataset, batch_size=32, shuffle=True)
+    optimizer = optim.Adam(model.parameters(), lr=0.001)
+
+    for epoch in range(10):
+        for batch in dataloader:
+            optimizer.zero_grad()
+            logits = model(batch["x"])
+            loss = digitconvolution_Loss(logits, batch["label"])
+            loss.backward()
+            optimizer.step()
+
+    model.eval()
