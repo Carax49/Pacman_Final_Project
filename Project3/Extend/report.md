@@ -25,6 +25,10 @@ Mở rộng các bài Gridworld nhỏ trong Project 3 thành một MDP dạng l�
 
 Các ô tường không thể đi qua; nếu hành động hoặc cú trượt dẫn vào tường, agent giữ nguyên vị trí. Đích và hazard là trạng thái hấp thụ, không có action tiếp theo. Mê cung được sinh ngẫu nhiên bằng seed cố định; các vùng mở không liên thông với điểm đầu được chuyển thành tường để tránh trạng thái thừa không thể tới.
 
+![Sơ đồ mê cung và vị trí start, goal, hazard](visualizations/scenario_map.png)
+
+*Hình 1. Bản đồ 31 × 31; màu tối là tường, ba ô đỏ là hazard.*
+
 ## 3. Phương pháp và độ đo
 
 ### Value Iteration
@@ -52,6 +56,14 @@ Sau khi lập kế hoạch/huấn luyện, mỗi policy được đánh giá tr�
 | Q-Learning | 8.000 episode | 4.353 s | 834.805 train step | n/a | −15,719128 | −16,5555 | 100% | 0% | 69,49 |
 
 Trong lúc huấn luyện, Q-Learning tới đích ở 90,43% episode; 1,96% episode kết thúc tại hazard và 7,61% chạm giới hạn 350 bước. Khi ε được đặt về 0 và policy được đánh giá greedy, agent tới đích trong cả 300 rollout và không gặp hazard.
+
+![So sánh runtime và số thao tác](visualizations/runtime_effort.png)
+
+*Hình 2. Runtime lập kế hoạch/huấn luyện và số thao tác. Q-Learning dùng transition trải nghiệm; VI/PS truy vấn mô hình.*
+
+![So sánh chất lượng policy](visualizations/policy_quality.png)
+
+*Hình 3. Reward chiết khấu, số bước và tỷ lệ tới đích trên cùng 300 rollout.*
 
 ## 5. Phân tích
 

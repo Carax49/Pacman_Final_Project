@@ -41,6 +41,23 @@ Tường biên bao quanh bản đồ. Bộ sinh loại bỏ các ô mở không 
 
 Mỗi policy được đánh giá trên cùng 300 rollout với seed lấy mẫu cố định và giới hạn 350 bước. Các chỉ số gồm reward chiết khấu trung bình, tỷ lệ tới đích, tỷ lệ kết thúc ở ô nguy hiểm, số bước trung bình và residual tối ưu Bellman (áp dụng cho hai thuật toán có mô hình). Q-Learning là model-free nên residual được ghi `n/a`.
 
+## Trực quan hóa
+
+![Bản đồ Gridworld 31 × 31](visualizations/scenario_map.png)
+
+![Thời gian và số thao tác](visualizations/runtime_effort.png)
+
+![Chất lượng policy](visualizations/policy_quality.png)
+
+Tạo lại các hình sau khi cập nhật CSV hoặc bản đồ:
+
+```sh
+python -B plot_results.py
+python -B build_report.py
+```
+
+Lệnh đầu tạo lại ba hình PNG từ CSV và bản đồ; lệnh thứ hai dựng lại `report.docx` từ `report.md` và nhúng các hình vào tài liệu.
+
 ## Kết quả đã đo
 
 | Thuật toán | Thời gian | Transition query / bước train | Bellman residual | Return TB | Tới đích | Vào nguy hiểm | Bước TB |
