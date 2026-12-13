@@ -98,3 +98,7 @@ Autograder kiểm tra các câu hỏi q1–q9: Value Iteration, lựa chọn tha
 | Điểm autograder | Kết quả kiểm thử cục bộ; không phải điểm đã đăng ký trên hệ thống môn học. |
 
 Trong lần chạy autograder hiện có của repository, toàn bộ q1–q9 đều qua; tổng provisional là `26/25` do câu q4 có điểm thưởng. Kịch bản huấn luyện chuẩn của q8 chạy 2.000 episode và kiểm tra 100 episode trên `smallGrid`, đạt 100/100 ván thắng với điểm trung bình 500,68. Kết quả huấn luyện có thể thay đổi nếu không cố định seed hoặc thay đổi tham số/môi trường.
+
+## Bài mở rộng
+
+Thí nghiệm Gridworld stochastic 31 × 31 so sánh Value Iteration, Prioritized Sweeping và Q-Learning nằm trong [`Extend/`](Extend/). Xem [README thí nghiệm](Extend/README.md), [báo cáo mở rộng](Extend/report.docx) hoặc [bản Markdown](Extend/report.md).

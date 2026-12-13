@@ -1,0 +1,4 @@
+algorithm,planning_budget,model_transition_queries,bellman_residual,start_value,avg_discounted_return,success_rate_pct,hazard_rate_pct,avg_steps,evaluation_episodes,runtime_ms,training_steps,training_episodes,training_success_rate_pct,training_hazard_rate_pct,training_timeout_rate_pct,vi_start_value_reference
+Value Iteration,250,678000,0.000493098369595657,-15.206945189429193,-15.27977901850107,100.0,0.0,67.03666666666666,300,1530.386,,,,,,-15.206945
+Prioritized Sweeping,12000,231964,0.07998223694172274,-15.527964196617532,-15.370819161688742,100.0,0.0,67.21666666666667,300,2010.255,,,,,,-15.206945
+Q-Learning,model-free,0,n/a,-15.719128,-16.5555,100.0,0.0,69.4933,300,4353.28,834805,8000,90.425,1.9625,7.6125,-15.206945

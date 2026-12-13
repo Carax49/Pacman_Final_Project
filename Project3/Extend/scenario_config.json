@@ -1,0 +1,34 @@
+{
+  "size": 31,
+  "seed": 2026,
+  "open_states": 682,
+  "wall_cells": 159,
+  "wall_fraction_of_interior": 0.1891,
+  "start": [
+    1,
+    1
+  ],
+  "goal": [
+    29,
+    29
+  ],
+  "hazards": [
+    [
+      16,
+      8
+    ],
+    [
+      18,
+      10
+    ],
+    [
+      24,
+      1
+    ]
+  ],
+  "slip_probability": 0.15,
+  "step_reward": -1,
+  "goal_reward": 100,
+  "hazard_reward": -40,
+  "discount": 0.97
+}
